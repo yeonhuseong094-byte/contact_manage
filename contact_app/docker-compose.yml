@@ -1,0 +1,35 @@
+services:
+  # 1. 데이터베이스 서비스
+  db:
+    image: postgres:16
+    container_name: contact_db_container
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: contact_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d contact_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+# 2. FastAPI 웹 서버 서비스
+  web:
+    build: .
+    container_name: contact_web_container
+    restart: always
+    ports:
+      - "8080:8000"  # 8000:8000 에서 8080:8000으로 수정
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/contact_db
+    depends_on:
+      db:
+        condition: service_healthy
+        
+volumes:
+  postgres_data:

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Primal Contacts Management</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial', sans-serif; }
+       body {
+    /* 기존 Unsplash URL을 삭제하고 로컬 이미지 경로로 변경 */
+    background: url('공룡1.png') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 5%;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+        /* 어두운 판타지 필터 효과 오버레이 */
+        body::before {
+            content: ''; position: absolute; top:0; left:0; right:0; bottom:0;
+            background: rgba(0,0,0,0.15); z-index: 1;
+        }
+
+        .container { z-index: 2; display: flex; flex-direction: column; gap: 20px; width: 400px; }
+
+        /* 이미지에 구현된 글래스모피즘 폼 카드 아키텍처 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-area { text-align: center; margin-bottom: 25px; }
+        .logo-icon { width: 70px; height: auto; opacity: 0.9; }
+        .logo-title { font-size: 24px; font-weight: bold; margin-top: 5px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .logo-sub { font-size: 14px; color: rgba(255,255,255,0.7); }
+
+        .form-group { display: flex; flex-direction: column; gap: 12px; }
+        .input-field {
+            width: 100%; padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            color: white; font-size: 15px; outline: none; transition: 0.3s;
+        }
+        .input-field::placeholder { color: rgba(255, 255, 255, 0.6); }
+        .input-field:focus { background: rgba(255, 255, 255, 0.25); border-color: #fff; }
+
+        .btn-row { display: flex; gap: 10px; margin-top: 5px; }
+        .btn {
+            flex: 1; padding: 12px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.4);
+            font-size: 15px; cursor: pointer; transition: 0.2s; background: transparent; color: #fff;
+        }
+        .btn:hover { background: rgba(255, 255, 255, 0.2); }
+        .btn-submit { background: rgba(255, 255, 255, 0.2); font-weight: bold; }
+
+        .footer-text {
+            text-align: center; font-size: 11px; color: rgba(255,255,255,0.5);
+            margin-top: 20px; line-height: 1.4;
+        }
+
+        /* 이미지 하단 필수 영역: 현재 접속중 유저 관리 프레임 */
+        .active-users-card { padding: 20px 25px; }
+        .active-title { font-size: 16px; font-weight: bold; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .active-title::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #00ff66; border-radius: 50%; }
+        .user-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .user-item { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(255,255,255,0.9); }
+        .avatar { width: 24px; height: 24px; background: rgba(255,255,255,0.3); border-radius: 50%; display: inline-block; }
+
+        /* 대시보드 메인 영역 (인증 성공 유저용 섹션 B) */
+        #dashboard-section { width: 1400px; display: none; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .dashboard-layout { display: flex; gap: 20px; }
+        .side-panel { flex: 1; }
+        .main-panel { flex: 2; }
+        .data-list { max-height: 250px; overflow-y: auto; margin-top: 10px; }
+        .data-item { background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 5px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="auth-section" class="glass-card">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 40 Q 25 10, 40 25 T 70 20 T 90 5" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="90" cy="5" r="3" fill="white"/>
+                    <rect x="20" y="38" width="40" height="7" fill="white" opacity="0.5"/>
+                </svg>
+                <div class="logo-title">Primal Contacts</div>
+                <div class="logo-sub">Management</div>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="username" class="input-field" placeholder="Username">
+                <input type="password" id="password" class="input-field" placeholder="Password">
+                <div class="btn-row">
+                    <button class="btn" onclick="app.login()">Log In</button>
+                </div>
+                <button class="btn btn-submit" onclick="app.signup()">Sign Up</button>
+            </div>
+
+            <div class="footer-text">
+                v1.0 Powered by Python & FastAPI<br>
+                Security by Argon2
+            </div>
+        </div>
+
+        <div id="dashboard-section" class="glass-card">
+            <div class="dashboard-header">
+                <h2><span id="user-display"></span>'s Dashboard</h2>
+                <button class="btn" style="padding:5px 15px; width:auto;" onclick="app.logout()">로그아웃</button>
+            </div>
+            <div class="dashboard-layout">
+                <div class="side-panel">
+                    <h3>카테고리</h3>
+                    <input type="text" id="new-cat-name" class="input-field" placeholder="새 분류명" style="padding:6px 12px; margin-top:5px;">
+                    <button id="cat-add-btn" class="btn" style="width:100%; padding:6px; margin-top:5px;" onclick="app.addCategory()">추가</button>
+                    <div id="category-box" class="data-list"></div>
+                </div>
+                <div class="main-panel">
+                    <h3>연락처 내역</h3>
+                    <div style="display:flex; gap:5px; margin-top:5px; margin-bottom:10px;">
+                        <input type="text" id="search-name" class="input-field" placeholder="이름 검색" style="padding:6px; flex:1;" onkeyup="app.filterContacts()">
+                        <select id="search-category" class="input-field" style="padding:6px; background:#444;" onchange="app.filterContacts()">
+                            <option value="">카테고리 필터</option>
+                        </select>
+                        <button class="btn" style="padding:6px; width:60px; font-size:12px;" onclick="app.clearSearch()">전체</button>
+                    </div>
+                    <div style="display:flex; gap:5px; margin-top:5px;">
+                        <input type="text" id="contact-name" class="input-field" placeholder="이름" style="padding:6px;">
+                        <input type="text" id="contact-phone" class="input-field" placeholder="01012345678" style="padding:6px;">
+                        <select id="contact-cat-select" class="input-field" style="padding:6px; background:#444;"></select>
+                    </div>
+                    <div style="display:flex; gap:5px; margin-top:5px;">
+                        <input type="text" id="contact-address" class="input-field" placeholder="주소" style="padding:6px; flex:1;">
+                    </div>
+                    <div style="display:flex; gap:5px; margin-top:5px;">
+                        <button id="add-btn" class="btn" style="flex:1; padding:6px;" onclick="app.addContact()">연락처 저장</button>
+                        <button class="btn" style="padding:6px; width:80px;" onclick="app.clearContactForm()">초기화</button>
+                    </div>
+                    <div id="contact-box" class="data-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card active-users-card">
+            <div class="active-title">현재접속중</div>
+            <ul class="user-list" id="active-users-list">
+                <li class="user-item"><span class="avatar"></span>일론 머스크</li>
+                <li class="user-item"><span class="avatar"></span>젠슨 황</li>
+                <li class="user-item"><span class="avatar"></span>빌 게이츠</li>
+                <li class="user-item"><span class="avatar"></span>도널드 트럼프</li>
+                <li class="user-item"><span class="avatar"></span>리오넬 메시</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script src="app.js?v=3.0"></script>
+</body>
+</html>
