@@ -7,6 +7,7 @@ import models
 import routers.auth as auth
 import routers.contacts as contacts
 import routers.categories as categories
+import os
 
 # DB 테이블 자동 생성
 Base.metadata.create_all(bind=engine)
@@ -27,4 +28,5 @@ app.include_router(contacts.router)
 app.include_router(categories.router)
 
 # 프론트엔드 정적 파일 연결
-app.mount("/", StaticFiles(directory="static", html=True), name="static")
+static_dir = os.path.join(os.path.dirname(__file__), "static")
+app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
